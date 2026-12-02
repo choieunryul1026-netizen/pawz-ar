@@ -117,7 +117,7 @@
 </head>
 <body>
   <h1>🎯 마커 컴파일러</h1>
-  <p class="sub">4개 마커 이미지 → targets.mind 변환 도구</p>
+  <p class="sub">6개 마커 이미지 → targets.mind 변환 도구</p>
 
   <div class="slots">
     <!-- Slot 0 -->
@@ -164,12 +164,38 @@
       <div class="slot-num">3</div>
       <div class="slot-info">
         <div class="slot-label">멍김밥</div>
-        <div class="slot-desc">Asset 1.png</div>
+        <div class="slot-desc">멍김밥 마커이미지.png</div>
         <div class="slot-name" id="name-3"></div>
       </div>
       <img class="slot-thumb" id="thumb-3" alt="">
       <button class="slot-clear" onclick="clearSlot(event,3)">✕</button>
       <input type="file" id="file-3" accept="image/png,image/jpeg,image/jpg">
+    </div>
+
+    <!-- Slot 4 -->
+    <div class="slot" id="slot-4" onclick="triggerInput(4)">
+      <div class="slot-num">4</div>
+      <div class="slot-info">
+        <div class="slot-label">웰시코기</div>
+        <div class="slot-desc">웰시코기.png</div>
+        <div class="slot-name" id="name-4"></div>
+      </div>
+      <img class="slot-thumb" id="thumb-4" alt="">
+      <button class="slot-clear" onclick="clearSlot(event,4)">✕</button>
+      <input type="file" id="file-4" accept="image/png,image/jpeg,image/jpg">
+    </div>
+
+    <!-- Slot 5 -->
+    <div class="slot" id="slot-5" onclick="triggerInput(5)">
+      <div class="slot-num">5</div>
+      <div class="slot-info">
+        <div class="slot-label">말티즈</div>
+        <div class="slot-desc">말티즈.png</div>
+        <div class="slot-name" id="name-5"></div>
+      </div>
+      <img class="slot-thumb" id="thumb-5" alt="">
+      <button class="slot-clear" onclick="clearSlot(event,5)">✕</button>
+      <input type="file" id="file-5" accept="image/png,image/jpeg,image/jpg">
     </div>
   </div>
 
@@ -190,19 +216,20 @@
   </div>
 
   <div class="order-note">
-    ⚠️ <strong>순서 중요</strong> — 위 슬롯 번호(0·1·2·3)가 <code>index.html</code>의 targetIndex와 일치해야 합니다.<br>
-    0 = 멍송편 / 1 = 멍치킨 / 2 = 멍샌드위치 / 3 = 멍김밥
+    ⚠️ <strong>순서 중요</strong> — 위 슬롯 번호(0~5)가 <code>index.html</code>의 targetIndex와 일치해야 합니다.<br>
+    0 = 멍송편 / 1 = 멍치킨 / 2 = 멍샌드위치 / 3 = 멍김밥 / 4 = 웰시코기 / 5 = 말티즈
   </div>
 
   <script type="module">
     import { Compiler } from
       'https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image.prod.js';
 
-    const images      = [null, null, null, null];
+    const SLOT_COUNT  = 6;
+    const images      = Array(SLOT_COUNT).fill(null);
     let   compiledBuf = null;
 
     // ── 파일 input 연결 ──────────────────────────────────────────
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < SLOT_COUNT; i++) {
       const inp = document.getElementById(`file-${i}`);
       inp.addEventListener('change', (e) => {
         const f = e.target.files[0];
@@ -242,7 +269,7 @@
       btn.disabled = !allFilled;
       btn.textContent = allFilled
         ? 'targets.mind 생성하기'
-        : `이미지 ${images.filter(Boolean).length}/4 등록됨`;
+        : `이미지 ${images.filter(Boolean).length}/${SLOT_COUNT} 등록됨`;
     }
 
     async function runCompile() {

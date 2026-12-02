@@ -121,11 +121,13 @@
 
 <div id="ar-wrap"></div>
 
-<!-- 4개 영상 (targetIndex 순서와 동일) -->
+<!-- 6개 영상 (targetIndex 순서와 동일) -->
 <video id="video-0" src="./멍송편 ar.mp4"           loop muted playsinline webkit-playsinline preload="auto" style="display:none"></video>
 <video id="video-1" src="./멍치킨.mp4"              loop muted playsinline webkit-playsinline preload="auto" style="display:none"></video>
 <video id="video-2" src="./멍샌드위치 ar 최종.mp4"  loop muted playsinline webkit-playsinline preload="auto" style="display:none"></video>
-<video id="video-3" src="./영상1.mp4"               loop muted playsinline webkit-playsinline preload="auto" style="display:none"></video>
+<video id="video-3" src="./멍김밥 영상.mp4"         loop muted playsinline webkit-playsinline preload="auto" style="display:none"></video>
+<video id="video-4" src="./웰시코기 영상.mp4"       loop muted playsinline webkit-playsinline preload="auto" style="display:none"></video>
+<video id="video-5" src="./말티즈 영상.mp4"         loop muted playsinline webkit-playsinline preload="auto" style="display:none"></video>
 
 <script>
 // ═══════════════════════════════════════════════════════════════
@@ -136,6 +138,8 @@ const TARGETS = [
   { name: '멍치킨',     videoId: 'video-1', threshold: 0.06 },
   { name: '멍샌드위치', videoId: 'video-2', offsetY: 0.05, scale: 0.9 },
   { name: '멍김밥',     videoId: 'video-3', offsetY: -0.03, scale: 1.1 },
+  { name: '웰시코기',   videoId: 'video-4', threshold: 0.05 },
+  { name: '말티즈',     videoId: 'video-5', threshold: 0.05 },
 ];
 
 // ── UI 헬퍼 ─────────────────────────────────────────────────────
